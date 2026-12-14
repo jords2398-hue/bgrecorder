@@ -2,6 +2,7 @@ package com.example.bgrecorder
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ShortcutInfo
@@ -83,6 +84,21 @@ class MainActivity : AppCompatActivity() {
         startButton.setOnClickListener { requestPermissionsThenStart() }
         stopButton.setOnClickListener { RecordingService.stop(this) }
         findViewById<Button>(R.id.pinButton).setOnClickListener { pinShortcut() }
+
+        // 측면 버튼 '앱 열기' 목록에 '빠른 시작'이 뜨도록, 별도 실행 아이콘을 켜고 끈다.
+        val quickIconSwitch = findViewById<MaterialSwitch>(R.id.quickIconSwitch)
+        val quickComponent = ComponentName(packageName, "com.example.bgrecorder.QuickLauncher")
+        quickIconSwitch.isChecked =
+            packageManager.getComponentEnabledSetting(quickComponent) ==
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        quickIconSwitch.setOnCheckedChangeListener { _, checked ->
+            packageManager.setComponentEnabledSetting(
+                quickComponent,
+                if (checked) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP
+            )
+        }
 
         findViewById<Button>(R.id.batteryButton).setOnClickListener {
             try {

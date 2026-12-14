@@ -22,6 +22,8 @@
     <string name="shortcut_short">Quick start</string>
     <string name="shortcut_long">Start / Stop</string>
 
+    <string name="quick_icon_switch">Quick start icon (for side button)</string>
+
     <string name="icon_picker_label">Choose icon</string>
     <string name="icon_label_battery">Battery</string>
     <string name="icon_label_calc">Calculator</string>

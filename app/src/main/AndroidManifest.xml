@@ -104,6 +104,20 @@
             android:taskAffinity=""
             android:theme="@style/Theme.BgRecorder.Transparent" />
 
+        <!-- 측면 버튼 '앱 열기' 목록에 뜨도록 만든 빠른 시작 아이콘 (앱 안 스위치로 켜고 끔) -->
+        <activity-alias
+            android:name=".QuickLauncher"
+            android:targetActivity=".QuickRecordActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@drawable/ic_launcher_vector"
+            android:label="@string/shortcut_short">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".RecordingService"
             android:exported="false"
