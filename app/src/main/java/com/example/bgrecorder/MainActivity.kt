@@ -100,6 +100,16 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        // 기본 디지털 어시스턴트를 고르는 설정 화면을 연다 (전원 버튼 길게 누르기 연결용).
+        findViewById<Button>(R.id.assistButton).setOnClickListener {
+            Toast.makeText(this, R.string.toast_assist_hint, Toast.LENGTH_LONG).show()
+            try {
+                startActivity(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS))
+            } catch (e: ActivityNotFoundException) {
+                startActivity(Intent(Settings.ACTION_SETTINGS))
+            }
+        }
+
         findViewById<Button>(R.id.batteryButton).setOnClickListener {
             try {
                 startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))

@@ -118,6 +118,25 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- 전원 버튼 길게 누르기용: 기본 디지털 어시스턴트로 선택할 수 있게 한다 -->
+        <service
+            android:name=".AssistService"
+            android:exported="true"
+            android:label="@string/shortcut_short"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/assist_config" />
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".AssistSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+
         <service
             android:name=".RecordingService"
             android:exported="false"
