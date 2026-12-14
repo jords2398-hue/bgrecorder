@@ -133,6 +133,28 @@
         </service>
 
         <service
+            android:name=".StubRecognitionService"
+            android:exported="true"
+            android:label="@string/shortcut_short">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- 어시스턴트 앱으로 선택되려면 ASSIST 를 받는 화면이 하나 있어야 한다 -->
+        <activity-alias
+            android:name=".AssistEntry"
+            android:targetActivity=".QuickRecordActivity"
+            android:exported="true"
+            android:label="@string/shortcut_short">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <service
             android:name=".AssistSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
